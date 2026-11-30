@@ -31,7 +31,7 @@ export const heroConfig = {
     },
     {
       id: 3,
-      name: "X",
+      name: "LinkedIn",
       icon: LinkedIn,
       value: "https://www.linkedin.com/in/igmoni",
     },
