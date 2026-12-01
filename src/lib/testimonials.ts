@@ -109,17 +109,38 @@ export const testimonials: Testimonial[] = [
     link: "https://x.com/coolbwunni/status/2126337727083802675?a=ynX1fNrN35XD3vr5K2s&s=20"
   },
   {
-    id: 13,
+    id: 14,
     name: "Karan",
     role: "@itsmeekaran on X",
     text: "bottom tab and github activity are crazyy 🔥 so clean man, loved it!",
     link: "https://x.com/itsmeekaran/status/2126380674437554515?a=lmMRuSBgoWyqngWhrME&s=20"
   },
   {
-    id: 13,
+    id: 15,
     name: "Vijay A",
     role: "@vijay_designr on X",
     text: "Really great idea 🔥",
     link: "https://x.com/vijay_designr/status/2126476395501236350?a=co9rEsbC2joa0GbDQdo&s=20"
+  },
+  {
+    id: 16,
+    name: "Tiesha",
+    role: "@Tieshaaaah on X",
+    text: "Smooth transitions",
+    link: "https://x.com/Tieshaaaah/status/2127500003937747244?a=bOlRaE8ucv3TR_L_ba0&s=20"
+  },
+  {
+    id: 17,
+    name: "Aryavansh Saini",
+    role: "@aryavanshh on X",
+    text: "That's sick bro",
+    link: "https://x.com/aryavanshh/status/2127482731378708635?a=UVAich9BGClNzr_O5OA&s=20"
+  },
+  {
+    id: 18,
+    name: "Sumiii",
+    role: "@sumii0021 on X",
+    text: "zing zing amazing !!",
+    link: "https://x.com/sumii0021/status/2127462733906153904?a=kaSMAqD6uI7T3RNVyaE&s=20"
   },
 ];
