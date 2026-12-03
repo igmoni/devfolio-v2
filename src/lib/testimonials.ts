@@ -125,7 +125,7 @@ export const testimonials: Testimonial[] = [
   {
     id: 16,
     name: "Tiesha",
-    role: "@Tieshaaaah on X",
+    role: "@Tieshaaaah on X", 
     text: "Smooth transitions",
     link: "https://x.com/Tieshaaaah/status/2127500003937747244?a=bOlRaE8ucv3TR_L_ba0&s=20"
   },

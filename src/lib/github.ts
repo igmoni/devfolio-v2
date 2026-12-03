@@ -37,3 +37,51 @@ export const filterLastYear = (
     .filter(({ date }) => date >= startDate && date <= endDate)
     .sort((a, b) => a.date.localeCompare(b.date));
 };
+
+
+export type GithubStats = {
+  longestStreak: number;
+  activeDays: number;
+  busiestDay: {
+    date: string;
+    count: number;
+  } | null;
+  totalContributions: number;
+};
+
+export const calculateGithubStats = (
+  contributions: Contribution[]
+): GithubStats => {
+  let longestStreak = 0;
+  let currentStreak = 0;
+  let activeDays = 0;
+  let totalContributions = 0;
+
+  let busiestDay: GithubStats["busiestDay"] = null;
+
+  for (const day of contributions) {
+    totalContributions += day.count;
+
+    if (day.count > 0) {
+      activeDays++;
+      currentStreak++;
+      longestStreak = Math.max(longestStreak, currentStreak);
+    } else {
+      currentStreak = 0;
+    }
+
+    if (!busiestDay || day.count > busiestDay.count) {
+      busiestDay = {
+        date: day.date,
+        count: day.count,
+      };
+    }
+  }
+
+  return {
+    longestStreak,
+    activeDays,
+    busiestDay,
+    totalContributions,
+  };
+};

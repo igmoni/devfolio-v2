@@ -5,11 +5,18 @@ import { type ReactElement, useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 
-import { Star } from "lucide-react";
+import {
+  CalendarDays,
+  Flame,
+  GitCommitHorizontal,
+  Star,
+  Zap,
+} from "lucide-react";
 
 import { githubConfig } from "@/config/github";
 import {
   ActivityCalendar,
+  calculateGithubStats,
   type Contribution,
   filterLastYear,
 } from "@/lib/github";
@@ -41,8 +48,8 @@ const NEW_REPO_EMOJIS = [
   "🤖",
 ];
 
-const GAP = 3; // space between circles
-const MIN_SIZE = 11; // smallest circle size
+const GAP = 3;
+const MIN_SIZE = 11;
 const MAX_SIZE = 22;
 const MAX_REPOS_IN_TIP = 3;
 
@@ -170,7 +177,7 @@ const Github = () => {
     };
   }, []);
 
-  // "New repo" days (name + stars, grouped by creation date)
+  // New repo days
   useEffect(() => {
     let cancelled = false;
 
@@ -184,11 +191,13 @@ const Github = () => {
         } = await res.json();
 
         const map: Record<string, RepoDay> = {};
+
         for (const repo of data.repos ?? []) {
           const day = map[repo.date] ?? {
             emoji: pickEmoji(repo.name),
             repos: [],
           };
+
           day.repos.push({ name: repo.name, stars: repo.stars ?? 0 });
           map[repo.date] = day;
         }
@@ -213,17 +222,20 @@ const Github = () => {
     const weeks = Math.ceil((firstDay + contributions.length) / 7);
 
     const fit = () => {
-      const width = el.clientWidth - 10; // padding + safety margin
+      const width = el.clientWidth - 10;
       const size = Math.floor((width - (weeks - 1) * GAP) / weeks);
       setBlockSize(Math.max(MIN_SIZE, Math.min(MAX_SIZE, size)));
     };
 
     fit();
+
     const observer = new ResizeObserver(fit);
     observer.observe(el);
 
     return () => observer.disconnect();
   }, [contributions, isLoading, hasError]);
+
+  const stats = calculateGithubStats(contributions);
 
   const renderBlock = (block: ReactElement, activity: Contribution) => {
     const { x, y, width, height, rx } = block.props as {
@@ -269,7 +281,7 @@ const Github = () => {
         className="group cursor-pointer"
         onMouseEnter={showTooltip}
         onMouseLeave={() => setTooltip(null)}
-        onClick={showTooltip} // tap support on mobile
+        onClick={showTooltip}
       >
         {emoji ? (
           <rect
@@ -284,7 +296,7 @@ const Github = () => {
           block
         )}
 
-        {/* hover border */}
+        {/* Hover border */}
         <rect
           x={x}
           y={y}
@@ -297,7 +309,7 @@ const Github = () => {
           style={{ pointerEvents: "none" }}
         />
 
-        {/* number or new-repo emoji */}
+        {/* Number or new repo emoji */}
         {label && (
           <text
             x={cx}
@@ -350,6 +362,7 @@ const Github = () => {
         <p className="mb-1">
           <b>{username}</b>&apos;s {subtitle}
         </p>
+
         <div className="text-right">
           <WakaTimeData />
         </div>
@@ -390,88 +403,128 @@ const Github = () => {
       )}
 
       {!isLoading && !hasError && contributions.length > 0 && (
-        <div className="mt-5 w-full">
-          {/* Tooltip is positioned against this wrapper */}
-          <div ref={wrapperRef} className="relative w-full">
-            <div className="w-full py-1">
-              <ActivityCalendar
-                data={contributions}
-                colorScheme={resolvedTheme === "dark" ? "dark" : "light"}
-                maxLevel={githubConfig.maxLevel}
-                theme={githubConfig.theme}
-                blockSize={blockSize}
-                blockMargin={GAP}
-                blockRadius={10}
-                fontSize={12}
-                showColorLegend={false}
-                showTotalCount={false}
-                renderBlock={renderBlock}
-                labels={{
-                  months: githubConfig.months,
-                  weekdays: githubConfig.weekDays,
-                }}
-                style={{ color: "rgb(139, 148, 158)", margin: "0 auto" }}
-              />
+        <div className="mt-5 w-full space-y-5">
+          {/* GitHub Stats */}
+          <div className="divide-border/60 grid grid-cols-2 divide-x divide-y sm:grid-cols-4 sm:divide-y-0">
+            <div className="px-4 py-3 sm:pl-0">
+              <p className="text-muted-foreground text-xs">Longest streak</p>
+              <p className="mt-2 text-2xl font-semibold tracking-tight">
+                {stats.longestStreak}
+                <span className="text-muted-foreground ml-1 text-xs font-normal">
+                  days
+                </span>
+              </p>
             </div>
 
-            {/* Tooltip */}
-            {tooltip && (
-              <div
-                role="tooltip"
-                className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full rounded-xl bg-white px-4 py-2 whitespace-nowrap text-neutral-900 shadow-lg"
-                style={{ left: tooltip.left, top: tooltip.top - 8 }}
-              >
-                {tooltip.repos.length > 0 ? (
-                  <div className="space-y-1">
-                    {tooltip.repos.slice(0, MAX_REPOS_IN_TIP).map((repo) => (
-                      <div
-                        key={repo.name}
-                        className="flex items-center gap-2 text-sm font-semibold"
-                      >
-                        <span>{repo.name}</span>
-                        <span className="inline-flex items-center gap-1 text-neutral-500">
-                          <Star className="size-4 fill-current" />
-                          {repo.stars}
-                        </span>
-                      </div>
-                    ))}
+            <div className="px-4 py-3">
+              <p className="text-muted-foreground text-xs">Active days</p>
+              <p className="mt-2 text-2xl font-semibold tracking-tight">
+                {stats.activeDays.toLocaleString()}
+              </p>
+            </div>
 
-                    {hiddenRepos > 0 && (
-                      <div className="text-xs text-neutral-500">
-                        +{hiddenRepos} more
-                      </div>
-                    )}
+            <div className="px-4 py-3">
+              <p className="text-muted-foreground text-xs">Busiest day</p>
+              <p className="mt-2 text-2xl font-semibold tracking-tight">
+                {stats.busiestDay?.count.toLocaleString() ?? "—"}
+              </p>
+             </div>
 
-                    <div className="text-[11px] font-normal text-neutral-500">
-                      {tooltip.date} · {tooltip.count} contribution
+            <div className="px-4 py-3 sm:pr-0">
+              <p className="text-muted-foreground text-xs">
+                Total contributions
+              </p>
+              <p className="mt-2 text-2xl font-semibold tracking-tight">
+                {stats.totalContributions.toLocaleString()}
+              </p>
+            </div>
+          </div>
+          {/* Contribution Calendar */}
+          <div className="w-full">
+            <div ref={wrapperRef} className="relative w-full">
+              <div className="w-full py-1">
+                <ActivityCalendar
+                  data={contributions}
+                  colorScheme={resolvedTheme === "dark" ? "dark" : "light"}
+                  maxLevel={githubConfig.maxLevel}
+                  theme={githubConfig.theme}
+                  blockSize={blockSize}
+                  blockMargin={GAP}
+                  blockRadius={10}
+                  fontSize={12}
+                  showColorLegend={false}
+                  showTotalCount={false}
+                  renderBlock={renderBlock}
+                  labels={{
+                    months: githubConfig.months,
+                    weekdays: githubConfig.weekDays,
+                  }}
+                  style={{
+                    color: "rgb(139, 148, 158)",
+                    margin: "0 auto",
+                  }}
+                />
+              </div>
+
+              {/* Tooltip */}
+              {tooltip && (
+                <div
+                  role="tooltip"
+                  className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full rounded-xl bg-white px-4 py-2 whitespace-nowrap text-neutral-900 shadow-lg"
+                  style={{ left: tooltip.left, top: tooltip.top - 8 }}
+                >
+                  {tooltip.repos.length > 0 ? (
+                    <div className="space-y-1">
+                      {tooltip.repos.slice(0, MAX_REPOS_IN_TIP).map((repo) => (
+                        <div
+                          key={repo.name}
+                          className="flex items-center gap-2 text-sm font-semibold"
+                        >
+                          <span>{repo.name}</span>
+                          <span className="inline-flex items-center gap-1 text-neutral-500">
+                            <Star className="size-4 fill-current" />
+                            {repo.stars}
+                          </span>
+                        </div>
+                      ))}
+
+                      {hiddenRepos > 0 && (
+                        <div className="text-xs text-neutral-500">
+                          +{hiddenRepos} more
+                        </div>
+                      )}
+
+                      <div className="text-[11px] font-normal text-neutral-500">
+                        {tooltip.date} · {tooltip.count} contribution
+                        {tooltip.count === 1 ? "" : "s"}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="text-xs font-medium">
+                      {tooltip.date}: {tooltip.count} contribution
                       {tooltip.count === 1 ? "" : "s"}
                     </div>
-                  </div>
-                ) : (
-                  <div className="text-xs font-medium">
-                    {tooltip.date}: {tooltip.count} contribution
-                    {tooltip.count === 1 ? "" : "s"}
-                  </div>
-                )}
-              </div>
-            )}
+                  )}
+                </div>
+              )}
 
-            {/* Legend */}
-            <div className="text-muted-foreground mt-4 flex items-center justify-center gap-3 text-xs">
-              <span>Less</span>
-              <div className="flex gap-1">
-                {themeColors.map((color: string) => (
-                  <span
-                    key={color}
-                    className="size-3 rounded-full"
-                    style={{ backgroundColor: color }}
-                  />
-                ))}
+              {/* Legend */}
+              <div className="text-muted-foreground mt-4 flex items-center justify-center gap-3 text-xs">
+                <span>Less</span>
+                <div className="flex gap-1">
+                  {themeColors.map((color: string) => (
+                    <span
+                      key={color}
+                      className="size-3 rounded-full"
+                      style={{ backgroundColor: color }}
+                    />
+                  ))}
+                </div>
+                <span>More</span>
+                <span className="ml-2 inline-flex items-center gap-1">
+                  <span>💥</span> New repo
+                </span>
               </div>
-              <span>More</span>
-              <span className="ml-2 inline-flex items-center gap-1">
-                <span>💥</span> New repo
-              </span>
             </div>
           </div>
         </div>
