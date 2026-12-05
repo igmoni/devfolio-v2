@@ -5,13 +5,19 @@ export default function sitemap() {
     "",
     "/projects",
     "/blog",
+    "/work",
     "/about",
-    "/contact",
+    "/sponsor",
+    "/resume",
+    "/testimonials",
+    "/sponsor/claim",
     "/gears",
-    "setup",
-    "/designs",
+    "/setup",
+    "/contact",
+    "/side-quests",
     "/books",
     "/movies",
+    "/designs",
   ];
 
   return routes.map((route) => ({
