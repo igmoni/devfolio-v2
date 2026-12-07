@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     siteName: "Mohan S P",
     images: [
       {
-        url: "https://mohanx.in/meta/og-img.webp",
+        url: "https://mohanx.in/meta/og-img.png",
         width: 1200,
         height: 630,
         alt: "Mohan S P Portfolio Preview",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     title: "Mohan S P - Full Stack Web Developer",
     description:
       "I build modern websites and digital products focused on design and performance.",
-    images: ["https://mohanx.in/meta/og-img.webp"],
+    images: ["https://mohanx.in/meta/og-img.png"],
     creator: "@_igmoni",
   },
 

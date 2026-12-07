@@ -6,11 +6,18 @@ import { Reveal } from "@/components/common/Reveal";
 import { SubHeading } from "@/components/common/SubHeading";
 import { ClaimForm } from "@/components/sponsors/ClaimForm";
 import { Separator } from "@/components/ui/separator";
+import { generateContentMetadata } from "@/lib/stats/seo";
 
-export const metadata: Metadata = {
-  title: "Claim your seat",
-  robots: { index: false },
-};
+export function generateMetadata(): Metadata {
+  return generateContentMetadata({
+    title: "Claim Your Sponsorship",
+    description:
+      "Complete your sponsorship claim and manage your sponsored slot.",
+    image: "/meta/sponsor.png",
+    path: "/claim",
+    type: "website",
+  });
+}
 
 type Props = { searchParams: Promise<{ payment_id?: string }> };
 

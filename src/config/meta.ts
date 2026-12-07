@@ -10,7 +10,7 @@ export const siteConfig = {
   title: "Devfolio",
   desc: "A developer portfolio template by @igmoni.",
   url: siteUrl,
-  ogImage: "/meta/og-img.webp",
+  ogImage: "/meta/og-img.png",
 
   author: {
     name: item.name,
@@ -47,7 +47,7 @@ export const pageMetaData: Record<string, PageMeta> = {
     title: `${item.name} - Full Stack Developer`,
     description:
       "I build modern websites and digital products focused on design and performance.",
-    ogImage: "/meta/og-img.webp",
+    ogImage: "/meta/og-img.png",
   },
 
   "/blog": {

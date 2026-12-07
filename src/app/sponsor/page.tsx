@@ -23,12 +23,18 @@ import { SponsorsCard } from "@/components/sponsors/SponsorsCard";
 import { TakeSeatButton } from "@/components/sponsors/TakeSeatButton";
 import { Separator } from "@/components/ui/separator";
 import { sponsorConfig } from "@/config/sponsor";
+import { generateContentMetadata } from "@/lib/stats/seo";
 
-export const metadata: Metadata = {
-  title: "Sponsor",
-  description:
-    "Support independent, ad-free work. One payment, your name joins the supporters.",
-};
+export function generateMetadata(): Metadata {
+  return generateContentMetadata({
+    title: "Sponsor - Support My Work",
+    description:
+      "Explore sponsorship opportunities and support my work, projects, and open-source contributions.",
+    image: "/meta/sponsor.png",
+    path: "/sponsor",
+    type: "website",
+  });
+}
 
 type Item = { icon: LucideIcon; title: string; body: string };
 
@@ -149,7 +155,7 @@ const SponsorPage = () => {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <SponsorsCard  />
+          <SponsorsCard />
         </Reveal>
 
         <Reveal delay={0.1}>
