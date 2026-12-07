@@ -18,7 +18,7 @@ import { PreloaderWrapper } from "@/components/common/PreloaderWrapper";
 import { Quote } from "@/components/common/Quote";
 import { Reveal } from "@/components/common/Reveal";
 import SwarmTrigger from "@/components/common/SwarmTrigger";
-import { poppins } from "@/config/font";
+import { archivo, poppins } from "@/config/font";
 import { AppProviders } from "@/providers/AppProviders";
 
 import "./globals.css";
@@ -72,7 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${poppins.className} h-full antialiased`}
+      className={`${archivo.className} h-full antialiased`}
       suppressContentEditableWarning
       suppressHydrationWarning
     >

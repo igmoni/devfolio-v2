@@ -3,6 +3,7 @@ import {
   Geist_Mono,
   Instrument_Serif,
   Poppins,
+  Archivo, Host_Grotesk
 } from "next/font/google";
 
 export const instrumentSerif = Instrument_Serif({
@@ -26,4 +27,15 @@ export const geistMono = Geist_Mono({
 export const caveat = Caveat({
   subsets: ["latin"],
   weight: ["400"],
+});
+
+
+export const archivo = Archivo({
+  subsets: ["latin"],
+  variable: "--font-archivo",
+});
+
+export const hostGrotesk = Host_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-host-grotesk",
 });
