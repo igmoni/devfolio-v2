@@ -4,6 +4,7 @@ import { LinkedIn } from "@/svgs/socials/LinkedIn";
 import { Mail } from "@/svgs/socials/Mail";
 import { Medium } from "@/svgs/socials/Medium";
 import { Pinterest } from "@/svgs/socials/Pinterest";
+import { Threads } from "@/svgs/socials/Threads";
 import { X } from "@/svgs/socials/X";
 import { YouTubeIcon } from "@/svgs/socials/YouTube";
 
@@ -58,6 +59,12 @@ export const heroConfig = {
       name: "Medium",
       icon: Medium,
       value: "https://igmoni.medium.com/",
+    },
+    {
+      id: 9,
+      name: "Threads",
+      icon: Threads,
+      value: "https://www.threads.com/@mohansp_",
     },
     {
       id: 8,
