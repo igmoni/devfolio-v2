@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import Image from "next/image";
@@ -57,7 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-export default async function BlogPage({ params }: Props) {
+async function BlogContent({ params }: Props) {
   const { slug } = await params;
   const result = await getBlogBySlug(slug);
 
@@ -155,5 +157,13 @@ export default async function BlogPage({ params }: Props) {
 
       <BlogTableOfContents />
     </>
+  );
+}
+
+export default function BlogPage({ params }: Props) {
+  return (
+    <Suspense fallback={null}>
+      <BlogContent params={params} />
+    </Suspense>
   );
 }

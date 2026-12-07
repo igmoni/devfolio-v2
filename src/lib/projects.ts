@@ -34,6 +34,10 @@ export type ProjectPageData = {
 };
 
 async function readProjectFile(filename: string): Promise<ProjectPageData> {
+  "use cache";
+
+  cacheLife("hours");
+
   const source = await fs.readFile(path.join(PROJECTS_DIR, filename), "utf8");
 
   const { data, content } = matter(source);
@@ -81,6 +85,10 @@ export async function getProjects(): Promise<ProjectCardData[]> {
 export async function getProjectBySlug(
   slug: string
 ): Promise<ProjectPageData | null> {
+  "use cache";
+
+  cacheLife("hours");
+
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
     return null;
   }
@@ -101,6 +109,10 @@ export async function getRelatedProjects(
   currentStack: string[] | undefined,
   limit = 2
 ) {
+  "use cache";
+
+  cacheLife("hours");
+
   const files = await fs.readdir(PROJECTS_DIR);
 
   const results = await Promise.all(

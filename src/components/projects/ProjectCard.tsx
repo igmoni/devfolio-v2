@@ -45,9 +45,12 @@ export { ProjectCard };
 
 // Technology stack
 const ProjectTechStack = ({ stacks = [] }: { stacks?: StacksProps[] }) => {
+  const visibleStacks = stacks.slice(0, 3);
+  const remaining = stacks.length - 3;
+
   return (
     <div className="mt-5 flex items-center pl-2 transition-all duration-300 hover:pl-5">
-      {stacks.map(({ name, Icon }, index) => (
+      {visibleStacks.map(({ name, Icon }, index) => (
         <motion.div
           key={name}
           layout
@@ -101,6 +104,12 @@ const ProjectTechStack = ({ stacks = [] }: { stacks?: StacksProps[] }) => {
           </motion.div>
         </motion.div>
       ))}
+
+      {remaining > 0 && (
+        <div className="relative flex items-center px-2 text-xs font-medium">
+          +{remaining} more
+        </div>
+      )}
     </div>
   );
 };

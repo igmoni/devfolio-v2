@@ -83,6 +83,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href="/assets/sukuna.webm"
           fetchPriority="high"
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                if (sessionStorage.getItem("has_seen_preloader") === "true") {
+                  document.documentElement.dataset.preloaderSeen = "true";
+                }
+              } catch (e) {}
+            `,
+          }}
+        />
       </head>
       <body className="flex min-h-full flex-col">
         <PreloaderWrapper />

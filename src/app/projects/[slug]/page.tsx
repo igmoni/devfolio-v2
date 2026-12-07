@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import Image from "next/image";
@@ -54,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-export default async function Page({ params }: Props) {
+async function ProjectContent({ params }: Props) {
   const { slug } = await params;
   const result = await getProjectBySlug(slug);
 
@@ -174,5 +176,13 @@ export default async function Page({ params }: Props) {
         </section>
       )}
     </Container>
+  );
+}
+
+export default function Page({ params }: Props) {
+  return (
+    <Suspense fallback={null}>
+      <ProjectContent params={params} />
+    </Suspense>
   );
 }

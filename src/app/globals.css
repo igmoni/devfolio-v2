@@ -127,6 +127,11 @@
     @apply font-sans;
   }
 }
+
+html[data-preloader-seen="true"] [data-preloader] {
+  display: none !important;
+}
+
 /* Hide scrollbar but keep scrolling functional */
 ::-webkit-scrollbar {
   display: none;

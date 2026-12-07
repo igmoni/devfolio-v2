@@ -42,6 +42,10 @@ export async function getBlogs(): Promise<Blog[]> {
 }
 
 export async function getBlogBySlug(slug: string) {
+  "use cache";
+
+  cacheLife("hours");
+
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
     return null;
   }

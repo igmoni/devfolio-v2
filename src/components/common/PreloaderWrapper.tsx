@@ -11,8 +11,6 @@ const emptySubscribe = () => () => {};
 export const PreloaderWrapper = () => {
   const [dismissed, setDismissed] = useState(false);
 
-  // Server snapshot returns `false` (not seen -> render curtain on SSR).
-  // Client snapshot reads `sessionStorage` immediately on hydration without an effect.
   const hasSeen = useSyncExternalStore(
     emptySubscribe,
     () => sessionStorage.getItem(STORAGE_KEY) === "true",
@@ -20,11 +18,18 @@ export const PreloaderWrapper = () => {
   );
 
   const handleComplete = () => {
-    sessionStorage.setItem(STORAGE_KEY, "true");
+    try {
+      sessionStorage.setItem(STORAGE_KEY, "true");
+      document.documentElement.dataset.preloaderSeen = "true";
+    } catch {}
     setDismissed(true);
   };
 
   if (hasSeen || dismissed) return null;
 
-  return <Preloader onComplete={handleComplete} />;
+  return (
+    <div data-preloader>
+      <Preloader onComplete={handleComplete} />
+    </div>
+  );
 };
