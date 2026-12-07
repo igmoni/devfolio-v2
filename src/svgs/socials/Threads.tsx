@@ -14,7 +14,7 @@ const Threads = ({ className }: SvgType) => {
       fill="none"
       className={cn(className)}
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
     >

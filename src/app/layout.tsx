@@ -14,6 +14,7 @@ import { Footer } from "@/components/common/Footer";
 import { Navbar } from "@/components/common/Navbar";
 import { NavigationProgress } from "@/components/common/NavigationProgress";
 import { OnekoCat } from "@/components/common/OnekoCat";
+import { PreloaderWrapper } from "@/components/common/PreloaderWrapper";
 import { Quote } from "@/components/common/Quote";
 import { Reveal } from "@/components/common/Reveal";
 import SwarmTrigger from "@/components/common/SwarmTrigger";
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="flex min-h-full flex-col">
+        <PreloaderWrapper />
         <Suspense fallback={null}>
           <AppProviders>
             <NavigationProgress />
