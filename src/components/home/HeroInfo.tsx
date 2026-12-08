@@ -16,6 +16,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "../ui/tooltip";
+import LiquidHoverPreview from "./LiquidHoverPreview";
 
 export const HeroInfo = () => {
   const { name, description, socialLinks, professions } = heroConfig;
@@ -84,11 +85,14 @@ export const HeroInfo = () => {
           </span>
         </p>
       </Reveal>
-      <Reveal delay={0.4}>
+      {/* <Reveal delay={0.4}>
         <p className="my-2 text-center text-sm md:text-left md:text-base">
           {description}
         </p>
-      </Reveal>
+      </Reveal> */}
+
+      <LiquidHoverPreview />
+
       <Reveal delay={0.5}>
         <TooltipProvider>
           <div className="my-3 flex w-fit items-center justify-center gap-2 md:justify-start">
