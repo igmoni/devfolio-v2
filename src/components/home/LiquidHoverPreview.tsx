@@ -87,7 +87,7 @@ const LiquidHoverPreview = () => {
     setActiveCard(CARDS[key]);
   };
 
-  // Card rests centered above the hovered word
+  // Always place centered above the hovered word
   const cardX = anchor.x + anchor.w / 2 - CARD_W / 2;
   const cardY = anchor.y - CARD_H - 14;
 
@@ -108,7 +108,7 @@ const LiquidHoverPreview = () => {
   };
 
   return (
-    <div ref={containerRef} className="relative z-50">
+    <div ref={containerRef} className="relative z-50 overflow-visible">
       <SVGFilter id={filterId} />
 
       {/* ── 1. GOOEY LIQUID LAYER ───────────────────────────────────── */}
@@ -121,7 +121,7 @@ const LiquidHoverPreview = () => {
           {activeCard && (
             <>
               <motion.div
-                key="goo-seed"
+                key={`goo-seed-${activeCard.key}`}
                 initial={{ opacity: 0.9, x: seedX, y: seedY, scale: 1 }}
                 animate={{ opacity: 0, x: seedX, y: seedY - 12, scale: 0.2 }}
                 exit={{ opacity: 0, scale: 0 }}
@@ -131,7 +131,7 @@ const LiquidHoverPreview = () => {
               />
 
               <motion.div
-                key="goo-card-shape"
+                key={`goo-card-${activeCard.key}`}
                 initial={{
                   opacity: 0,
                   x: originX,
@@ -166,7 +166,7 @@ const LiquidHoverPreview = () => {
       <AnimatePresence>
         {activeCard && (
           <motion.div
-            key="sharp-card-content"
+            key={`sharp-card-${activeCard.key}`}
             initial={{
               opacity: 0,
               x: originX,
@@ -192,11 +192,13 @@ const LiquidHoverPreview = () => {
             style={{ width: CARD_W, height: CARD_H }}
             className="pointer-events-none absolute top-0 left-0 z-50 flex flex-col p-1.5"
           >
-            <div className="relative w-full flex-1 overflow-hidden rounded-xl bg-neutral-800 dark:bg-neutral-200">
+            <div className="relative h-full w-full overflow-hidden rounded-xl bg-neutral-800 dark:bg-neutral-200">
               <Image
                 src={activeCard.imgSrc}
                 alt={activeCard.key}
                 fill
+                sizes={`${CARD_W}px`}
+                priority
                 className="object-cover"
               />
             </div>
@@ -267,7 +269,13 @@ const LiquidHoverPreview = () => {
 /* ── Selection Box Hover Effect ─────────────────────────────────────── */
 
 type BadgeColor =
-  "blue" | "emerald" | "purple" | "amber" | "rose" | "cyan" | "indigo";
+  | "blue"
+  | "emerald"
+  | "purple"
+  | "amber"
+  | "rose"
+  | "cyan"
+  | "indigo";
 
 const BADGE_STYLES: Record<
   BadgeColor,
