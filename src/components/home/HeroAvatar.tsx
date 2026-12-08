@@ -65,13 +65,13 @@ export const HeroAvatar = () => {
 
   // Shared avatar image and glitch effect
   const AvatarImage = (
-    <div className="bg- relative size-full overflow-hidden rounded-full shadow-xl ring-4 ring-white sm:ring-5 dark:ring-black">
+    <div className="relative size-full overflow-hidden rounded-full shadow-xl ring-4 ring-white sm:ring-5 dark:ring-black">
       <Image
         src={image}
         alt="Avatar"
         fill
         sizes="140px"
-        className={`rounded-full object-cover`}
+        className="rounded-full object-cover"
       />
 
       <AnimatePresence>
@@ -160,7 +160,7 @@ export const HeroAvatar = () => {
   );
 
   return (
-    <div className="relative">
+    <div className="relative z-10">
       {/* Hero GIF */}
       <Reveal>
         <div className="relative z-0 mx-auto my-5 h-42 w-full max-w-3xl overflow-hidden rounded-2xl shadow-xl sm:h-72 md:h-80">
@@ -169,7 +169,7 @@ export const HeroAvatar = () => {
       </Reveal>
 
       {/* Mobile: avatar overlaps GIF, buttons on either side */}
-      <div className="relative z-20 -mt-18 flex flex-col items-center md:hidden">
+      <div className="relative z-10 -mt-18 flex flex-col items-center md:hidden">
         <div className="flex items-center justify-center gap-3">
           {AvatarButton}
 
@@ -192,7 +192,7 @@ export const HeroAvatar = () => {
 
       {/* Desktop: Hire Me annotation */}
       <Reveal delay={0.5}>
-        <div className="absolute -bottom-5 -left-30 z-30 hidden -rotate-12 flex-col items-center lg:flex">
+        <div className="absolute -bottom-5 -left-30 z-20 hidden -rotate-12 flex-col items-center lg:flex">
           <a
             href="mailto:mohansp119@gmail.com"
             className={`${caveat.className} hire-me-shake text-muted-foreground hover:text-accent-foreground text-2xl`}
@@ -245,7 +245,7 @@ export const HeroAvatar = () => {
 
       {/* Desktop availability badge */}
       <Reveal delay={0.1}>
-        <div className="itms-center absolute right-0 hidden gap-5 md:flex">
+        <div className="absolute right-0 hidden items-center gap-5 md:flex">
           <AvailableBadge />
         </div>
       </Reveal>

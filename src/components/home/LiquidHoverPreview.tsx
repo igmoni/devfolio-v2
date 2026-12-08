@@ -19,12 +19,12 @@ const CARDS: Record<CardKey, CardData> = {
   Mohan: {
     key: "Mohan",
     imgSrc: "/assets/mohan.avif",
-    rotate: -3,
+    rotate: -1,
   },
   interfaces: {
     key: "interfaces",
     imgSrc: "/assets/interfaces.avif",
-    rotate: -5,
+    rotate: 2,
   },
   running: {
     key: "running",
@@ -108,14 +108,14 @@ const LiquidHoverPreview = () => {
   };
 
   return (
-    <div ref={containerRef} className="relative">
+    <div ref={containerRef} className="relative z-50">
       <SVGFilter id={filterId} />
 
       {/* ── 1. GOOEY LIQUID LAYER ───────────────────────────────────── */}
       <div
         aria-hidden="true"
         style={{ filter: `url(#${filterId})` }}
-        className="pointer-events-none absolute inset-0 z-30 overflow-visible"
+        className="pointer-events-none absolute inset-0 z-40 overflow-visible"
       >
         <AnimatePresence>
           {activeCard && (
@@ -190,7 +190,7 @@ const LiquidHoverPreview = () => {
             }}
             transition={spring}
             style={{ width: CARD_W, height: CARD_H }}
-            className="pointer-events-none absolute top-0 left-0 z-40 flex flex-col p-1.5"
+            className="pointer-events-none absolute top-0 left-0 z-50 flex flex-col p-1.5"
           >
             <div className="relative w-full flex-1 overflow-hidden rounded-xl bg-neutral-800 dark:bg-neutral-200">
               <Image
@@ -216,7 +216,7 @@ const LiquidHoverPreview = () => {
               word="Mohan"
               onMouseEnter={(e) => handleEnter("Mohan", e)}
               onMouseLeave={() => setActiveCard(null)}
-            />
+            />{" "}
             — a <SelectionBadge color="blue">full-stack builder</SelectionBadge>{" "}
             passionate about crafting thoughtful{" "}
             <HoverTrigger
@@ -251,7 +251,7 @@ const LiquidHoverPreview = () => {
 
         <p>
           Get my formal <SelectionBadge color="amber"> resume</SelectionBadge>{" "}
-          <Link href={'/resume'}>
+          <Link href={"/resume"}>
             <HoverTrigger
               word="here."
               onMouseEnter={(e) => handleEnter("here", e)}

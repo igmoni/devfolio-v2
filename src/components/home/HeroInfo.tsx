@@ -85,13 +85,9 @@ export const HeroInfo = () => {
           </span>
         </p>
       </Reveal>
-      {/* <Reveal delay={0.4}>
-        <p className="my-2 text-center text-sm md:text-left md:text-base">
-          {description}
-        </p>
-      </Reveal> */}
-
-      <LiquidHoverPreview />
+      <Reveal delay={0.4}>
+        <LiquidHoverPreview />
+      </Reveal>
 
       <Reveal delay={0.5}>
         <TooltipProvider>
