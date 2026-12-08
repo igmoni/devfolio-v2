@@ -188,10 +188,6 @@ const ProjectInfo = ({
           <Heading as="h3" className="text-2xl font-medium tracking-tight">
             {shortTitle}
           </Heading>
-
-          <p className="mt-1 text-xs font-medium tracking-wide text-neutral-500">
-            {about}
-          </p>
         </div>
 
         <Link
