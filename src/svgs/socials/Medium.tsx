@@ -1,7 +1,5 @@
 "use client";
 
-import { cn } from "cn";
-
 import { SvgType } from "@/types/common";
 
 const Medium = ({ className }: SvgType) => {

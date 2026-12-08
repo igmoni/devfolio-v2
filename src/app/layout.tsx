@@ -18,7 +18,7 @@ import { PreloaderWrapper } from "@/components/common/PreloaderWrapper";
 import { Quote } from "@/components/common/Quote";
 import { Reveal } from "@/components/common/Reveal";
 import SwarmTrigger from "@/components/common/SwarmTrigger";
-import { archivo, poppins } from "@/config/font";
+import { archivo } from "@/config/font";
 import { AppProviders } from "@/providers/AppProviders";
 
 import "./globals.css";

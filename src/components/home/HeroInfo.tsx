@@ -19,7 +19,7 @@ import {
 import LiquidHoverPreview from "./LiquidHoverPreview";
 
 export const HeroInfo = () => {
-  const { name, description, socialLinks, professions } = heroConfig;
+  const { name, socialLinks, professions } = heroConfig;
   const [index, setIndex] = useState(0);
 
   useEffect(() => {

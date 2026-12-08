@@ -3,6 +3,7 @@ import { SvgType } from "@/types/common";
 export function Motion({ className }: SvgType) {
   return (
     <svg
+      className={className}
       width="24"
       height="24"
       viewBox="0 0 91 32"

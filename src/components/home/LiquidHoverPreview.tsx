@@ -18,17 +18,17 @@ type CardData = {
 const CARDS: Record<CardKey, CardData> = {
   Mohan: {
     key: "Mohan",
-    imgSrc: "/assets/mohan.jpeg",
+    imgSrc: "/assets/mohan.avif",
     rotate: -3,
   },
   interfaces: {
     key: "interfaces",
-    imgSrc: "/assets/interfaces.png",
+    imgSrc: "/assets/interfaces.avif",
     rotate: -5,
   },
   running: {
     key: "running",
-    imgSrc: "/assets/run.jpeg",
+    imgSrc: "/assets/run.avif",
     rotate: -2,
   },
   here: {

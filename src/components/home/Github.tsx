@@ -5,13 +5,7 @@ import { type ReactElement, useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 
-import {
-  CalendarDays,
-  Flame,
-  GitCommitHorizontal,
-  Star,
-  Zap,
-} from "lucide-react";
+import { Star } from "lucide-react";
 
 import { githubConfig } from "@/config/github";
 import {
@@ -428,7 +422,7 @@ const Github = () => {
               <p className="mt-2 text-2xl font-semibold tracking-tight">
                 {stats.busiestDay?.count.toLocaleString() ?? "—"}
               </p>
-             </div>
+            </div>
 
             <div className="px-4 py-3 sm:pr-0">
               <p className="text-muted-foreground text-xs">
@@ -442,7 +436,7 @@ const Github = () => {
           {/* Contribution Calendar */}
           <div className="w-full">
             <div ref={wrapperRef} className="relative w-full">
-              <div className="w-full py-1">
+              <div className="w-full">
                 <ActivityCalendar
                   data={contributions}
                   colorScheme={resolvedTheme === "dark" ? "dark" : "light"}
