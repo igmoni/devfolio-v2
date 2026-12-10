@@ -176,7 +176,6 @@ const ProjectInfo = ({
   stacks,
   status,
   slug,
-  about,
 }: Pick<
   Project,
   "shortTitle" | "description" | "stacks" | "status" | "slug" | "about"

@@ -132,6 +132,15 @@ html[data-preloader-seen="true"] [data-preloader] {
   display: none !important;
 }
 
+html:not(.js) [data-preloader] {
+  display: none !important;
+}
+
+html:not(.js) [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
 /* Hide scrollbar but keep scrolling functional */
 ::-webkit-scrollbar {
   display: none;

@@ -7,7 +7,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Toaster } from "sonner";
 
-import { AnalyticsPill } from "@/components/analytics/AnalyticsPill";
 import { UmamiAnalytics } from "@/components/analytics/UmamiAnalytics";
 import { CustomCursor } from "@/components/common/CustomCursor";
 import { Footer } from "@/components/common/Footer";
@@ -86,6 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           dangerouslySetInnerHTML={{
             __html: `
+              document.documentElement.classList.add("js");
               try {
                 if (sessionStorage.getItem("has_seen_preloader") === "true") {
                   document.documentElement.dataset.preloaderSeen = "true";
@@ -107,7 +107,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
             <SwarmTrigger />
             <GoogleTagManager gtmId="GTM-MZTQ98CF" />
-            <AnalyticsPill />
             <Reveal delay={0.2}>
               <Quote />
             </Reveal>

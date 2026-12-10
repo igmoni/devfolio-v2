@@ -15,6 +15,7 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
 
   return (
     <motion.div
+      data-reveal=""
       className={className}
       initial={
         shouldReduceMotion

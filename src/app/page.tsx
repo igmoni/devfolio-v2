@@ -15,49 +15,66 @@ import { Spotify } from "@/components/home/Spotify";
 import { Tools } from "@/components/home/Tools";
 import { SponsorsCard } from "@/components/sponsors/SponsorsCard";
 import { Testimonial } from "@/components/testimonials/Testimonial";
+import { heroConfig } from "@/config/hero";
+import { pageMetaData, siteConfig } from "@/config/meta";
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: heroConfig.name,
+  url: siteConfig.url,
+  description: pageMetaData["/"].description,
+  sameAs: heroConfig.socialLinks
+    .filter((item) => item.value.startsWith("https://"))
+    .map((item) => item.value),
+};
 
 const Page = async () => {
   return (
-    <Container className="mt-5 px-4 md:px-6 lg:px-0">
-      <Hero />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <Container className="mt-5 px-4 md:px-6 lg:px-0">
+        <Hero />
 
-      <Reveal delay={0.5}>
-        <Spotify track={null} />
-      </Reveal>
+        <Reveal delay={0.5}>
+          <Spotify track={null} />
+        </Reveal>
 
-      <Reveal delay={0.6}>
-        <SkillsCarousel />
-      </Reveal>
+        <Reveal delay={0.6}>
+          <SkillsCarousel />
+        </Reveal>
 
-      <Suspense fallback={<div>Loading projects...</div>}>
         <Projects />
-      </Suspense>
 
-      <Reveal delay={0.1}>
-        <Experience />
-      </Reveal>
+        <Reveal delay={0.1}>
+          <Experience />
+        </Reveal>
 
-      <Reveal delay={0.1}>
-        <Github />
-      </Reveal>
+        <Reveal delay={0.1}>
+          <Github />
+        </Reveal>
 
-      <Suspense fallback={null}>
-        <SponsorsCard />
-      </Suspense>
+        <Suspense fallback={null}>
+          <SponsorsCard />
+        </Suspense>
 
-      <InsightsCard />
+        <InsightsCard />
 
-      <Testimonial />
+        <Testimonial />
 
-      <Suspense fallback={<div>Loading blog...</div>}>
         <Blog />
-      </Suspense>
 
-      <Tools />
+        <Tools />
 
-      <Setup />
-      <Personal />
-    </Container>
+        <Setup />
+        <Personal />
+      </Container>
+    </>
   );
 };
 

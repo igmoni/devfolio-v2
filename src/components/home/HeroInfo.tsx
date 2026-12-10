@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-import Link from "next/link";
-
 import { motion } from "motion/react";
 
 import { instrumentSerif } from "@/config/font";
