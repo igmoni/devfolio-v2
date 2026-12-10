@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { ArrowUpRight } from "lucide-react";
+import { LightningBolt, PaperPlane, SpiderMan } from "trazo-stickers";
 
 import { footerLinks } from "@/config/common";
 import { CurrentYear } from "@/config/CurrentYear";
@@ -98,14 +99,32 @@ const Footer = () => {
         </div>
       </Container>
 
+      {/* Explore Vector UI Pill */}
+      <div className="relative z-20 mt-14 mb-24 flex justify-center sm:mb-32">
+        <Link
+          href="https://vector-ui.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex items-center gap-3 rounded-full border border-neutral-200/80 bg-neutral-100/90 px-4 py-2 text-sm font-medium text-neutral-900 shadow-xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-neutral-300 hover:bg-white dark:border-white/10 dark:bg-[#232326]/90 dark:text-neutral-100 dark:hover:border-white/20 dark:hover:bg-[#2a2a2e]"
+        >
+          <span className="flex items-center -space-x-1">
+            <SpiderMan className="size-5" />
+            <LightningBolt className="size-5" />
+            <PaperPlane className="size-5" />
+          </span>
+          <span>Explore Vector UI</span>
+          <ArrowUpRight className="size-4 text-neutral-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-neutral-400" />
+        </Link>
+      </div>
+
       {/* Analytics Pill + Dithered Earth Horizon */}
-      <div className="relative mt-10 flex flex-col items-center sm:mt-12">
-        <div className="relative z-20 -mb-3 sm:mb-5">
+      <div className="relative flex w-full flex-col items-center">
+        <div className="relative z-20 -mb-16 sm:-mb-28 md:-mb-32">
           <AnalyticsPill />
         </div>
 
         <DitherGlobe
-          size="7xl"
+          size="full"
           pixelSize={1}
           heightClassName="aspect-[4/1] min-h-40 sm:min-h-52"
           position="relative"
