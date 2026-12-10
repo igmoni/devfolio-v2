@@ -2,21 +2,14 @@
 
 import { useEffect, useState } from "react";
 
-import Link from "next/link";
-
 import { motion } from "motion/react";
 
 import { instrumentSerif } from "@/config/font";
 import { heroConfig } from "@/config/hero";
 
 import { Reveal } from "../common/Reveal";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "../ui/tooltip";
 import LiquidHoverPreview from "./LiquidHoverPreview";
+import { SocialLiquidPreview, SocialTrigger } from "./SocialLiquidPreview";
 
 export const HeroInfo = () => {
   const { name, socialLinks, professions } = heroConfig;
@@ -52,6 +45,7 @@ export const HeroInfo = () => {
           </svg>
         </div>
       </Reveal>
+
       <Reveal delay={0.4}>
         <p className="my-2 text-center text-sm text-neutral-500 md:text-left md:text-xl">
           I&apos;m a
@@ -85,39 +79,33 @@ export const HeroInfo = () => {
           </span>
         </p>
       </Reveal>
+
       <Reveal delay={0.4}>
         <LiquidHoverPreview />
       </Reveal>
 
       <Reveal delay={0.5}>
-        <TooltipProvider>
-          <div className="my-3 flex w-fit items-center justify-center gap-2 md:justify-start">
+        <SocialLiquidPreview placement="top" className="mx-auto my-3 md:mx-0">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 md:justify-start">
             {socialLinks.map((item) => {
               const Icon = item.icon;
+              const slug = item.name.toLowerCase();
 
               return (
-                <Tooltip key={item.id}>
-                  <TooltipTrigger>
-                    <Link
-                      key={item.id}
-                      href={item.value}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={item.name}
-                      className="flex size-8 items-center justify-center"
-                    >
-                      <Icon className="size-7 text-[#909092]" />
-                    </Link>
-                  </TooltipTrigger>
-
-                  <TooltipContent>
-                    <p>{item.name}</p>
-                  </TooltipContent>
-                </Tooltip>
+                <SocialTrigger
+                  key={item.id}
+                  href={item.value}
+                  icon={<Icon className="size-7" />}
+                  card={{
+                    id: String(item.id),
+                    label: item.name,
+                    src: `/assets/${slug}.avif`,
+                  }}
+                />
               );
             })}
           </div>
-        </TooltipProvider>
+        </SocialLiquidPreview>
       </Reveal>
     </div>
   );

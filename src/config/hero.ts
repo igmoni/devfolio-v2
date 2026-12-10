@@ -20,7 +20,7 @@ export const heroConfig = {
   socialLinks: [
     {
       id: 1,
-      name: "X",
+      name: "X-1",
       icon: X,
       value: "https://x.com/_igmoni",
     },
@@ -68,7 +68,7 @@ export const heroConfig = {
     },
     {
       id: 8,
-      name: "Email",
+      name: "Mail",
       icon: Mail,
       value: "mailto:mohansp119@gmail.com",
     },
