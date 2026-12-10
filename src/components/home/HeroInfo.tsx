@@ -2,12 +2,16 @@
 
 import { useEffect, useState } from "react";
 
+import Link from "next/link";
+
 import { motion } from "motion/react";
 
 import { instrumentSerif } from "@/config/font";
 import { heroConfig } from "@/config/hero";
 
 import { Reveal } from "../common/Reveal";
+import { RimLink } from "../common/RimButton";
+import SponsorRimLink from "../common/SponsorRimLink";
 import LiquidHoverPreview from "./LiquidHoverPreview";
 import { SocialLiquidPreview, SocialTrigger } from "./SocialLiquidPreview";
 
@@ -82,6 +86,18 @@ export const HeroInfo = () => {
 
       <Reveal delay={0.4}>
         <LiquidHoverPreview />
+      </Reveal>
+
+      <Reveal delay={0.45}>
+        <div className="my-4 flex items-center gap-5">
+          <RimLink href={"/contact"}>Get in touch</RimLink>
+          <SponsorRimLink
+            href={"https://github.com/sponsors/igmoni"}
+            target="_blank"
+          >
+            Sponsor
+          </SponsorRimLink>
+        </div>
       </Reveal>
 
       <Reveal delay={0.5}>
