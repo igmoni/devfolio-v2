@@ -3,8 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { instrumentSerif } from "@/config/font";
-
-import { Container } from "../common/Container";
+import { cn } from "@/lib/utils";
 
 type AnalyticsStats = {
   visitors: number;
@@ -74,7 +73,7 @@ function SmileyStack() {
   );
 }
 
-export function AnalyticsPill() {
+export function AnalyticsPill({ className }: { className?: string }) {
   const [stats, setStats] = useState<AnalyticsStats | null>(null);
 
   useEffect(() => {
@@ -83,11 +82,8 @@ export function AnalyticsPill() {
     async function fetchStats() {
       try {
         const response = await fetch("/api/analytics/total");
-
         if (!response.ok) return;
-
         const data = await response.json();
-
         if (active) setStats(data);
       } catch (error) {
         console.error("Analytics error:", error);
@@ -104,18 +100,21 @@ export function AnalyticsPill() {
   if (!stats) return null;
 
   return (
-    <Container className="mx-auto">
-      <div
-        className={`mx-auto mt-10 flex w-fit items-center justify-center gap-2 rounded-full border border-neutral-300/70 bg-white/70 px-4 py-2 shadow-sm backdrop-blur-md dark:border-neutral-700/70 dark:bg-neutral-900/70 ${instrumentSerif.className} scale-120 text-xs whitespace-nowrap italic sm:text-sm`}
-      >
-        <SmileyStack />
+    <div
+      className={cn(
+        "inline-flex w-fit items-center justify-center gap-2.5 rounded-full border border-neutral-200/80 bg-white/80 px-4 py-1.5 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.08)] backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-900/80 dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.5)]",
+        instrumentSerif.className,
+        "text-sm whitespace-nowrap italic sm:text-base",
+        className
+      )}
+    >
+      <SmileyStack />
 
-        <span className="text-foreground font-semibold">
-          +{formatNumber(stats.visitors)}
-        </span>
+      <span className="font-semibold text-neutral-900 dark:text-neutral-100">
+        +{formatNumber(stats.visitors)}
+      </span>
 
-        <span className="text-muted-foreground">peeps</span>
-      </div>
-    </Container>
+      <span className="text-neutral-500 dark:text-neutral-400">peeps</span>
+    </div>
   );
 }
