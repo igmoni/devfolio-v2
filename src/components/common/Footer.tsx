@@ -124,8 +124,8 @@ const Footer = () => {
         </div>
 
         <DitherGlobe
-          size="full"
-          pixelSize={1}
+          size="5xl"
+          pixelSize={2}
           heightClassName="aspect-[4/1] min-h-40 sm:min-h-52"
           position="relative"
         />
