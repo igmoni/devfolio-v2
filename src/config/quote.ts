@@ -83,4 +83,8 @@ export const quotes: QuoteType[] = [
     quote: "The soul becomes dyed with the color of its thoughts.",
     author: "Marcus Aurelius",
   },
+  {
+    quote: "Success is the sum of small efforts, repeated day in and day out.",
+    author: "Robert Collier",
+  },
 ];
