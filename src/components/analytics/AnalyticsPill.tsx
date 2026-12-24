@@ -111,7 +111,7 @@ export function AnalyticsPill({ className }: { className?: string }) {
       <SmileyStack />
 
       <span className="font-semibold text-neutral-900 dark:text-neutral-100">
-        +{formatNumber(stats.visitors)}
+        +{formatNumber(27000 + stats.visitors)}
       </span>
 
       <span className="text-neutral-500 dark:text-neutral-400">peeps</span>
