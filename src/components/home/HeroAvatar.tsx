@@ -13,6 +13,9 @@ import { CircleZap } from "@/svgs/essentials/CircleZap";
 
 import { Reveal } from "../common/Reveal";
 import { AvailableBadge } from "./AvailableBadge";
+import Singularity from "./OrbitalDrift";
+import Saturn from "./OrbitalDrift";
+import OrbitalDrift from "./OrbitalDrift";
 
 const LOGO = "/assets/logo.webp";
 const AVATAR = "/assets/profile2.webp";
@@ -164,7 +167,8 @@ export const HeroAvatar = () => {
       {/* Hero GIF */}
       <Reveal>
         <div className="relative z-0 mx-auto my-5 h-42 w-full max-w-3xl overflow-hidden rounded-2xl shadow-xl sm:h-72 md:h-80">
-          <Image src={"/assets/sukuna.gif"} sizes="100" alt="Sukuna" fill />
+          {/* <Image src={"/assets/sukuna.gif"} sizes="100" alt="Sukuna" fill /> */}
+          <OrbitalDrift  />
         </div>
       </Reveal>
 
